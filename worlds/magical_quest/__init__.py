@@ -101,6 +101,16 @@ class MagicalQuestWorld(World):
         for name in self.precollected_fragments:
             self.push_precollected(self.create_item(name))
 
+        # A start other than Treetops has only 2-5 Locations reachable with no Items. Putting the Treetops Map
+        # Fragment in one of them (Treetops has 13 Locations that need no Costume) means the player always has
+        # something to do in a multiworld instead of waiting for another Player to send an Item.
+        treetops_fragment = self.fragment_of_stage(STAGE_TREETOPS)
+        if (mode == GameMode.option_map_fragments and self.options.early_treetops
+                and stage != STAGE_TREETOPS
+                and treetops_fragment not in self.options.start_inventory_from_pool.value
+                and treetops_fragment not in self.options.start_inventory.value):
+            self.multiworld.local_early_items[self.player][treetops_fragment] = 1
+
     @staticmethod
     def fragment_of_stage(stage_index: int) -> str:
         return next(item.name for item in items_data.ITEMS
