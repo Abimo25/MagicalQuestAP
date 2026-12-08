@@ -87,6 +87,16 @@ class SkaterRequiresCostume(DefaultOnToggle):
     display_name = "5-3 Skater Boss requires Firefighter or Wizard"
 
 
+class EarlyTreetops(DefaultOnToggle):
+    """Only applies to the Map Fragments Game Mode when you don't start in Treetops.
+
+    Some Starting Stages have only 2 to 5 Locations you can reach without any Items, so in a multiworld you would
+    often have nothing to do until another Player sends you something.
+    With this on, the Treetops Map Fragment is placed in one of your own early Locations, which opens Treetops and
+    its 13 Locations that need no Costume."""
+    display_name = "Early Treetops Map Fragment"
+
+
 @dataclass
 class MagicalQuestOptions(PerGameCommonOptions):
     game_mode: GameMode
@@ -96,4 +106,5 @@ class MagicalQuestOptions(PerGameCommonOptions):
     store_hints: StoreHints
     progressive_costumes: ProgressiveCostumes
     skater_requires_costume: SkaterRequiresCostume
+    early_treetops: EarlyTreetops
     start_inventory_from_pool: StartInventoryPool

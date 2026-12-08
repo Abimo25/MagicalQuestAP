@@ -58,6 +58,11 @@ There are many changes to the original game in order to allow a randomizer to be
 - Players can start a Stage from any Level they already visited, so you don't have to redo a Level.
   - Press L or R to pick another Level of that Stage.
 
+### Early Treetops Map Fragment
+
+- Some Starting Stages have very few Locations you can reach without any Items (Pete's Peak has only 2).
+- With the "Early Treetops Map Fragment" option (on by default), when you start somewhere other than Treetops in the Map Fragments Game Mode, the Treetops Map Fragment is placed in one of your own early Locations, so you always have Treetops' 13 Costume-free Locations to play instead of waiting for other Players.
+
 ### Pause and Quit
 
 - At any moment during gameplay, players are able to Pause the game and then press Select to return to the World Map.
